@@ -146,7 +146,7 @@ public class ForvaltningRestTjeneste {
     private void opprettBestillBrevTask(DokumentHendelse dokumentHendelse) {
         var prosessTaskData = ProsessTaskData.forProsessTask(ProduserBrevTask.class);
         prosessTaskData.setProperty(BrevTaskProperties.HENDELSE_ID, String.valueOf(dokumentHendelse.getId()));
-        prosessTaskData.setBehandlingUUid(dokumentHendelse.getBehandlingUuid());
+        prosessTaskData.setBehandlingUuid(dokumentHendelse.getBehandlingUuid());
         taskTjeneste.lagre(prosessTaskData);
     }
 

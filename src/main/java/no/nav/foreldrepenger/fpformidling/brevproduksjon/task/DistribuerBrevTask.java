@@ -55,7 +55,7 @@ public class DistribuerBrevTask implements ProsessTaskHandler {
     private void opprettGosysOppgaveTask(JournalpostId journalpostId, UUID behandlingUuId, String saksnummer) {
         var prosessTaskData = ProsessTaskData.forProsessTask(OpprettOppgaveTask.class);
         prosessTaskData.setProperty(BrevTaskProperties.JOURNALPOST_ID, journalpostId.getVerdi());
-        prosessTaskData.setBehandlingUUid(behandlingUuId);
+        prosessTaskData.setBehandlingUuid(behandlingUuId);
         Optional.ofNullable(saksnummer).ifPresent(prosessTaskData::setSaksnummer);
         taskTjeneste.lagre(prosessTaskData);
     }

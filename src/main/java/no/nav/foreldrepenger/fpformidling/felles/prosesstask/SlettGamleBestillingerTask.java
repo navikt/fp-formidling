@@ -32,8 +32,7 @@ public class SlettGamleBestillingerTask implements ProsessTaskHandler {
     public void doTask(ProsessTaskData prosessTaskData) {
         var bestillingerSlettet = hendelseRepository.slettDokumentHendelserEldreEnn(LocalDate.now().minusWeeks(4));
         LOG.info("Slettet {} dokumentbestillinger som er over 1 måned gamle.", bestillingerSlettet);
-        var tasksSlettet = prosessTaskTjeneste.slettFerdigeEldreEnn(LocalDateTime.now().minusWeeks(4));
-        LOG.info("Slettet {} prosesstasks som er over 1 måned gamle.", tasksSlettet);
+        prosessTaskTjeneste.slettFerdigeEldreEnn(LocalDateTime.now().minusWeeks(4));
     }
 
 }

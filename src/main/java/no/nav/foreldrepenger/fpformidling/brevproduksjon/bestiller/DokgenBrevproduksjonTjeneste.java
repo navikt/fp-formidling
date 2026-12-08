@@ -212,7 +212,7 @@ public class DokgenBrevproduksjonTjeneste {
         var prosessTaskData = ProsessTaskData.forProsessTask(TilknyttVedleggTask.class);
         prosessTaskData.setSaksnummer(saksnummer.getVerdi());
         prosessTaskData.setProperty(BrevTaskProperties.JOURNALPOST_ID, journalpostId.getVerdi());
-        prosessTaskData.setBehandlingUUid(behandlingUuId);
+        prosessTaskData.setBehandlingUuid(behandlingUuId);
         return prosessTaskData;
     }
 
@@ -220,7 +220,7 @@ public class DokgenBrevproduksjonTjeneste {
         var prosessTaskData = ProsessTaskData.forProsessTask(FerdigstillForsendelseTask.class);
         prosessTaskData.setSaksnummer(saksnummer.getVerdi());
         prosessTaskData.setProperty(BrevTaskProperties.JOURNALPOST_ID, journalpostId.getVerdi());
-        prosessTaskData.setBehandlingUUid(behandlingUuId);
+        prosessTaskData.setBehandlingUuid(behandlingUuId);
         return prosessTaskData;
     }
 
@@ -236,7 +236,7 @@ public class DokgenBrevproduksjonTjeneste {
         prosessTaskData.setProperty(BrevTaskProperties.BESTILLING_ID, unikBestillingsId);
         prosessTaskData.setProperty(BrevTaskProperties.DISTRIBUSJONSTYPE, distribusjonstype.name());
         // For logging context
-        prosessTaskData.setBehandlingUUid(behandlingUuId);
+        prosessTaskData.setBehandlingUuid(behandlingUuId);
         // må vente til vedlegg er knyttet og journalpost er ferdigstilt
         if (innsynMedVedlegg) {
             prosessTaskData.setNesteKjøringEtter(LocalDateTime.now().plusMinutes(1));
@@ -251,7 +251,7 @@ public class DokgenBrevproduksjonTjeneste {
                                                          String dokumentId) {
         var prosessTaskData = ProsessTaskData.forProsessTask(SendKvitteringTask.class);
         prosessTaskData.setSaksnummer(saksnummer.getVerdi());
-        prosessTaskData.setBehandlingUUid(behandlingUuid);
+        prosessTaskData.setBehandlingUuid(behandlingUuid);
         prosessTaskData.setProperty(SendKvitteringTask.BESTILLING_UUID, bestillingUuid.toString());
         prosessTaskData.setProperty(SendKvitteringTask.JOURNALPOST_ID, journalpostId);
         prosessTaskData.setProperty(SendKvitteringTask.DOKUMENT_ID, dokumentId);

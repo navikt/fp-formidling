@@ -3,7 +3,6 @@ package no.nav.foreldrepenger.fpformidling.tjenester;
 import java.util.Optional;
 import java.util.function.Function;
 
-import no.nav.foreldrepenger.kontrakter.formidling.v3.DokumentBestillingHtmlDto;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -24,6 +23,7 @@ import no.nav.foreldrepenger.fpformidling.brevproduksjon.task.ProduserBrevTask;
 import no.nav.foreldrepenger.fpformidling.domene.hendelser.DokumentHendelse;
 import no.nav.foreldrepenger.fpformidling.domene.hendelser.DokumentHendelseTjeneste;
 import no.nav.foreldrepenger.kontrakter.formidling.v3.DokumentBestillingDto;
+import no.nav.foreldrepenger.kontrakter.formidling.v3.DokumentBestillingHtmlDto;
 import no.nav.foreldrepenger.kontrakter.formidling.v3.DokumentForhåndsvisDto;
 import no.nav.vedtak.felles.prosesstask.api.ProsessTaskData;
 import no.nav.vedtak.felles.prosesstask.api.ProsessTaskTjeneste;
@@ -110,7 +110,7 @@ public class BrevRestTjeneste {
     private void opprettBestillBrevTask(DokumentHendelse dokumentHendelse, String saksnummer) {
         var prosessTaskData = ProsessTaskData.forProsessTask(ProduserBrevTask.class);
         prosessTaskData.setProperty(BrevTaskProperties.HENDELSE_ID, String.valueOf(dokumentHendelse.getId()));
-        prosessTaskData.setBehandlingUUid(dokumentHendelse.getBehandlingUuid());
+        prosessTaskData.setBehandlingUuid(dokumentHendelse.getBehandlingUuid());
         Optional.ofNullable(saksnummer).ifPresent(prosessTaskData::setSaksnummer);
         taskTjeneste.lagre(prosessTaskData);
     }

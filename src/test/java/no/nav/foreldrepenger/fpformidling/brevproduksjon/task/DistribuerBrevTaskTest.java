@@ -106,7 +106,7 @@ class DistribuerBrevTaskTest {
     private ProsessTaskData opprettProsessTaskData(String journalpostId, String bestillingsid, Distribusjonstype distribusjonstype) {
         var prosessTaskData = ProsessTaskData.forProsessTask(DistribuerBrevTask.class);
         prosessTaskData.setSaksnummer(SAKSNUMMER);
-        prosessTaskData.setBehandlingUUid(BEHANDLING_UUID);
+        prosessTaskData.setBehandlingUuid(BEHANDLING_UUID);
         prosessTaskData.setProperty(JOURNALPOST_ID, journalpostId);
         prosessTaskData.setProperty(BrevTaskProperties.BESTILLING_ID, bestillingsid);
         prosessTaskData.setProperty(BrevTaskProperties.DISTRIBUSJONSTYPE, distribusjonstype.name());

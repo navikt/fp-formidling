@@ -2,12 +2,8 @@ package no.nav.foreldrepenger.fpformidling.konfig;
 
 import java.util.Collection;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Set;
-
-import org.glassfish.jersey.server.ServerProperties;
 
 import io.swagger.v3.rest.integration.resources.OpenApiResource;
 import jakarta.ws.rs.ApplicationPath;
@@ -48,14 +44,5 @@ public class ForvaltningApiConfig extends Application {
         classes.add(ProsessTaskRestTjeneste.class);
         classes.add(ForvaltningRestTjeneste.class);
         return classes;
-    }
-
-    @Override
-    public Map<String, Object> getProperties() {
-        Map<String, Object> properties = new HashMap<>();
-        // Ref Jersey doc
-        properties.put(ServerProperties.BV_SEND_ERROR_IN_RESPONSE, true);
-        properties.put(ServerProperties.PROCESSING_RESPONSE_ERRORS_ENABLED, true);
-        return properties;
     }
 }
